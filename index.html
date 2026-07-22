@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>弓箭战争 · 玩家Wiki</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <style>
+        /* ========== 全局重置 & 基础 ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a12;
+            --bg-secondary: #12121e;
+            --bg-card: rgba(255, 255, 255, 0.04);
+            --bg-hover: rgba(255, 255, 255, 0.08);
+            --border-color: rgba(255, 255, 255, 0.06);
+            --text-primary: #f0f0f8;
+            --text-secondary: #b0b0c8;
+            --text-muted: #6a6a82;
+            --gold: #f5a623;
+            --gold-light: #ffd369;
+            --red: #ff4757;
+            --blue: #4a8af0;
+            --green: #2ed573;
+            --purple: #a855f7;
+            --link: #7aa9ff;
+            --radius: 16px;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+            --transition: 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --sidebar-width: 260px;
+            --header-height: 64px;
+            --glow-gold: 0 0 30px rgba(245, 166, 35, 0.15);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            font-size: 16px;
+            padding-top: var(--header-height);
+            background-image: radial-gradient(ellipse at 20% 50%, #1a1a2e 0%, transparent 60%),
+                              radial-gradient(ellipse at 80% 20%, #2a1a2e 0%, transparent 50%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        a {
+            color: var(--link);
+            text-decoration: none;
+            transition: color var(--transition);
+        }
+        a:hover {
+            color: var(--gold-light);
+            text-decoration: none;
+        }
+
+        ::selection {
+            background: var(--gold);
+            color: #0a0a12;
+        }
+
+        /* ========== 滚动条 ========== */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 8px;
+            box-shadow: 0 0 12px rgba(245, 166, 35, 0.3);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold-light);
+        }
+
+        /* ========== 顶部导航 ========== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--header-height);
+            background: rgba(10, 10, 18, 0.8);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            padding: 0 28px;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .header .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+        .header .logo .icon {
+            font-size: 30px;
+            -webkit-text-fill-color: initial;
+            filter: drop-shadow(0 0 8px rgba(245, 166, 35, 0.3));
+        }
+        .header .logo span {
+            font-weight: 400;
+            color: var(--text-secondary);
+            -webkit-text-fill-color: var(--text-secondary);
+            margin-left: 4px;
+            font-size: 18px;
+        }
+
+        .header .menu-toggle {
+            display: none;
+            margin-left: auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-size: 24px;
+            cursor: pointer;
+            padding: 6px 16px;
+            border-radius: var(--radius);
+            backdrop-filter: blur(4px);
+            transition: background var(--transition);
+        }
+        .header .menu-toggle:hover {
+            background: var(--bg-hover);
+        }
+
+        /* ========== 侧边栏 ========== */
+        .sidebar {
+            position: fixed;
+            top: var(--header-height);
+            left: 0;
+            bottom: 0;
+            width: var(--sidebar-width);
+            background: rgba(18, 18, 30, 0.85);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-right: 1px solid var(--border-color);
+            overflow-y: auto;
+            padding: 20px 0 30px 0;
+            z-index: 900;
+            transition: transform var(--transition);
+            box-shadow: 4px 0 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .sidebar-nav {
+            list-style: none;
+            padding: 0 14px;
+        }
+        .sidebar-nav li {
+            margin-bottom: 2px;
+        }
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            border-radius: 12px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            transition: all var(--transition);
+            border-left: 3px solid transparent;
+            position: relative;
+        }
+        .sidebar-nav a:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+            border-left-color: var(--gold);
+            transform: translateX(4px);
+            box-shadow: var(--glow-gold);
+        }
+        .sidebar-nav a.active {
+            background: rgba(245, 166, 35, 0.08);
+            color: var(--gold-light);
+            border-left-color: var(--gold);
+            box-shadow: inset 0 0 20px rgba(245, 166, 35, 0.05);
+        }
+        .sidebar-nav .section-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--text-muted);
+            padding: 20px 16px 6px 16px;
+            font-weight: 700;
+            opacity: 0.6;
+        }
+
+        /* ========== 主内容 ========== */
+        .main {
+            margin-left: var(--sidebar-width);
+            padding: 40px 48px 80px 48px;
+            max-width: 1100px;
+        }
+
+        /* ========== 内容卡片 ========== */
+        .section {
+            scroll-margin-top: calc(var(--header-height) + 24px);
+            margin-bottom: 56px;
+        }
+
+        .section h1 {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #fff, var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .section h1 .badge {
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gold), #d4891b);
+            color: #0a0a12;
+            padding: 2px 18px;
+            border-radius: 40px;
+            -webkit-text-fill-color: #0a0a12;
+            box-shadow: 0 0 20px rgba(245, 166, 35, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        .section h2 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-top: 36px;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .section h2::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--border-color), transparent);
+        }
+
+        .section h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+            letter-spacing: -0.3px;
+        }
+
+        .section h4 {
+            font-size: 17px;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .section p {
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+
+        .section ul,
+        .section ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-secondary);
+        }
+        .section li {
+            margin-bottom: 8px;
+            padding-left: 4px;
+        }
+        .section li::marker {
+            color: var(--gold);
+        }
+
+        .section blockquote {
+            border-left: 4px solid var(--gold);
+            background: var(--bg-card);
+            padding: 14px 24px;
+            margin: 16px 0;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-color);
+            border-left-width: 4px;
+        }
+
+        .section .note {
+            background: rgba(245, 166, 35, 0.04);
+            border: 1px solid rgba(245, 166, 35, 0.15);
+            border-radius: var(--radius);
+            padding: 18px 24px;
+            margin: 20px 0;
+            color: var(--text-secondary);
+            backdrop-filter: blur(8px);
+            box-shadow: var(--glow-gold);
+        }
+        .section .note .label {
+            font-weight: 700;
+            color: var(--gold-light);
+            display: block;
+            margin-bottom: 4px;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        /* ========== 表格 ========== */
+        .table-wrap {
+            overflow-x: auto;
+            margin: 20px 0 28px 0;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        table thead {
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        table th {
+            text-align: left;
+            padding: 12px 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: 0.3px;
+            font-size: 13px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        table td {
+            padding: 12px 18px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            transition: background var(--transition);
+        }
+
+        table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        table tbody tr:hover td {
+            background: var(--bg-hover);
+        }
+
+        table .tag {
+            display: inline-block;
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+        .tag-red {
+            background: rgba(255, 71, 87, 0.15);
+            color: var(--red);
+            border: 1px solid rgba(255, 71, 87, 0.2);
+        }
+        .tag-blue {
+            background: rgba(74, 138, 240, 0.15);
+            color: var(--blue);
+            border: 1px solid rgba(74, 138, 240, 0.2);
+        }
+        .tag-gold {
+            background: rgba(245, 166, 35, 0.15);
+            color: var(--gold);
+            border: 1px solid rgba(245, 166, 35, 0.2);
+        }
+        .tag-green {
+            background: rgba(46, 213, 115, 0.12);
+            color: var(--green);
+            border: 1px solid rgba(46, 213, 115, 0.2);
+        }
+        .tag-gray {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+        }
+        .tag-purple {
+            background: rgba(168, 85, 247, 0.15);
+            color: var(--purple);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        /* ========== 特色网格 ========== */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0 24px 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0 24px 0;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 22px 24px;
+            transition: all var(--transition);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+        .feature-card:hover {
+            border-color: rgba(245, 166, 35, 0.3);
+            transform: translateY(-4px);
+            box-shadow: var(--glow-gold), 0 8px 32px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .feature-card .title {
+            font-weight: 700;
+            color: var(--text-primary);
+            font-size: 17px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .feature-card .desc {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .feature-card .emoji {
+            font-size: 22px;
+        }
+
+        /* ========== 命令块 ========== */
+        .cmd-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 14px 22px;
+            margin: 10px 0 14px 0;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            backdrop-filter: blur(8px);
+            transition: all var(--transition);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+        }
+        .cmd-box:hover {
+            border-color: rgba(245, 166, 35, 0.2);
+            box-shadow: var(--glow-gold);
+        }
+        .cmd-box .cmd {
+            font-family: 'Inter', monospace;
+            font-weight: 600;
+            color: var(--gold-light);
+            font-size: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 4px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(245, 166, 35, 0.1);
+            letter-spacing: -0.2px;
+        }
+        .cmd-box .desc {
+            color: var(--text-secondary);
+            font-size: 14px;
+            flex: 1;
+        }
+        .cmd-box .perm {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: rgba(0, 0, 0, 0.3);
+            padding: 4px 14px;
+            border-radius: 40px;
+            border: 1px solid var(--border-color);
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        /* ========== 职业对比卡片 ========== */
+        .class-compare {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin: 20px 0;
+        }
+        @media (max-width: 700px) {
+            .class-compare {
+                grid-template-columns: 1fr;
+            }
+        }
+        .class-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 24px 26px;
+            backdrop-filter: blur(8px);
+            transition: all var(--transition);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+        .class-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+        }
+        .class-card .class-title {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .class-card .class-stats {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 14px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .class-card .class-stats span {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .class-card ul {
+            margin: 8px 0 0 18px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        .class-card ul li {
+            margin-bottom: 4px;
+        }
+
+        .skill-box {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin: 12px 0 8px 0;
+            transition: border var(--transition);
+        }
+        .skill-box:hover {
+            border-color: rgba(245, 166, 35, 0.15);
+        }
+        .skill-box .skill-name {
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+        }
+        .skill-box .skill-desc {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-top: 4px;
+            line-height: 1.6;
+        }
+        .skill-box .skill-type {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2px 12px;
+            border-radius: 40px;
+            border: 1px solid var(--border-color);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ========== 响应式 ========== */
+        @media (max-width: 900px) {
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                width: 280px;
+                padding-top: 12px;
+                background: rgba(10, 10, 18, 0.95);
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 24px 20px 60px 20px;
+            }
+
+            .header .menu-toggle {
+                display: block;
+            }
+
+            .section h1 {
+                font-size: 28px;
+            }
+            .section h2 {
+                font-size: 20px;
+            }
+
+            .cmd-box {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+            .cmd-box .perm {
+                align-self: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 0 16px;
+            }
+            .header .logo {
+                font-size: 18px;
+            }
+            .header .logo .icon {
+                font-size: 24px;
+            }
+            .main {
+                padding: 16px 14px 40px 14px;
+            }
+            .section h1 {
+                font-size: 24px;
+            }
+            .section h2 {
+                font-size: 18px;
+            }
+            table th,
+            table td {
+                padding: 8px 12px;
+                font-size: 13px;
+            }
+            .feature-card {
+                padding: 16px 18px;
+            }
+        }
+
+        /* ========== 遮罩 ========== */
+        .overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 850;
+        }
+        .overlay.active {
+            display: block;
+        }
+
+        /* ========== 页脚 ========== */
+        .footer {
+            margin-top: 48px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+            letter-spacing: 0.3px;
+        }
+        .footer a {
+            color: var(--text-secondary);
+        }
+        .footer a:hover {
+            color: var(--gold-light);
+        }
+
+        /* ========== 辅助类 ========== */
+        .highlight {
+            color: var(--gold-light);
+        }
+        .text-red {
+            color: var(--red);
+        }
+        .text-blue {
+            color: var(--blue);
+        }
+        .text-green {
+            color: var(--green);
+        }
+        .text-muted {
+            color: var(--text-muted);
+        }
+
+        .inline-code {
+            font-family: 'Inter', monospace;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 2px 10px;
+            border-radius: 6px;
+            font-size: 14px;
+            color: var(--gold-light);
+            border: 1px solid var(--border-color);
+            font-weight: 500;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+            margin: 40px 0;
+        }
+
+        /* 滚动条微调 */
+        .sidebar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== 顶部导航 ========== -->
+    <header class="header">
+        <div class="logo">
+            <span class="icon">🏹</span>
+            弓箭战争 <span>· Wiki</span>
+        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="切换菜单">☰</button>
+    </header>
+
+    <!-- ========== 遮罩 ========== -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ========== 侧边栏 ========== -->
+    <nav class="sidebar" id="sidebar">
+        <ul class="sidebar-nav">
+
+            <li class="section-label">📖 概览</li>
+            <li><a href="#intro" class="active">插件简介</a></li>
+            <li><a href="#quickstart">快速开始</a></li>
+
+            <li class="section-label">🎮 游戏玩法</li>
+            <li><a href="#gameplay">游戏机制</a></li>
+            <li><a href="#teams">队伍系统</a></li>
+            <li><a href="#classes">职业系统</a></li>
+
+            <li class="section-label">🏪 经济 &amp; 商店</li>
+            <li><a href="#shop">商店系统</a></li>
+            <li><a href="#buffs">增益系统</a></li>
+
+            <li class="section-label">⚡ 事件 &amp; 熔炉</li>
+            <li><a href="#events">事件系统</a></li>
+            <li><a href="#furnace">便携熔炉</a></li>
+
+            <li class="section-label">🛠️ 管理</li>
+            <li><a href="#commands">命令列表</a></li>
+            <li><a href="#permissions">权限列表</a></li>
+
+            <li class="section-label">❓ 其他</li>
+            <li><a href="#faq">常见问题</a></li>
+
+        </ul>
+    </nav>
+
+    <!-- ========== 主内容 ========== -->
+    <main class="main">
+
+        <!-- ===== 简介 ===== -->
+        <section class="section" id="intro">
+            <h1>🏹 弓箭战争 <span class="badge">v1.0</span></h1>
+            <p>
+                <strong>弓箭战争 (BowWars)</strong> 是一款基于 <strong>Minecraft</strong> 的
+                <strong>团队 PvP 小游戏</strong>。红蓝两队分别守卫自己的岛屿，
+                通过弓箭、技能、团队增益和随机事件展开激烈对抗。
+                率先消灭对方全部队员的队伍获胜！
+            </p>
+
+            <div class="grid-2">
+                <div class="feature-card">
+                    <div class="title"><span class="emoji">⚔️</span> 红蓝对抗</div>
+                    <div class="desc">两队各守一方，利用弓箭和策略击败对手。</div>
+                </div>
+                <div class="feature-card">
+                    <div class="title"><span class="emoji">🧙</span> 双职业体系</div>
+                    <div class="desc"><strong>神射手</strong> 与 <strong>影袭者</strong>，两种风格，专属技能。</div>
+                </div>
+                <div class="feature-card">
+                    <div class="title"><span class="emoji">🏪</span> 丰富商店</div>
+                    <div class="desc">购买装备、工具、特殊箭矢和道具，增强实力。</div>
+                </div>
+                <div class="feature-card">
+                    <div class="title"><span class="emoji">✨</span> 团队增益</div>
+                    <div class="desc">用绿宝石升级团队增益，为全队提供永久加成。</div>
+                </div>
+                <div class="feature-card">
+                    <div class="title"><span class="emoji">🌩️</span> 随机事件</div>
+                    <div class="desc">游戏过程中会触发各种事件，考验你的应变能力。</div>
+                </div>
+                <div class="feature-card">
+                    <div class="title"><span class="emoji">🔥</span> 便携熔炉</div>
+                    <div class="desc">随时随地烧炼矿石，获取资源。</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 快速开始 ===== -->
+        <section class="section" id="quickstart">
+            <h2>🚀 快速开始</h2>
+            <ol>
+                <li><strong>加入游戏</strong>：进入服务器后自动加入等待大厅。</li>
+                <li><strong>选择队伍</strong>：手持 <span class="inline-code">红色羊毛</span> 或 <span class="inline-code">蓝色羊毛</span> 点击选择队伍。</li>
+                <li><strong>选择职业</strong>：右键点击背包中的 <span class="inline-code">箱子</span> 打开职业选择界面。</li>
+                <li><strong>等待开始</strong>：人数达标后自动进入倒计时，游戏开始！</li>
+                <li><strong>战斗 &amp; 发育</strong>：利用商店购买装备，挖掘矿石获取资源，击杀敌人。</li>
+                <li><strong>赢得胜利</strong>：消灭敌方全部队员，获得胜利！</li>
+            </ol>
+            <div class="note">
+                <span class="label">💡 提示</span>
+                游戏开始后，你可以使用 <span class="inline-code">/bw givefurnace</span> 获取便携熔炉（仅限游戏进行中）。
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ===== 游戏机制 ===== -->
+        <section class="section" id="gameplay">
+            <h2>🎯 游戏机制</h2>
+
+            <h3>游戏流程</h3>
+            <ul>
+                <li><strong>等待阶段</strong>：玩家在大厅中等待，选择队伍和职业。</li>
+                <li><strong>倒计时阶段</strong>：人数达到最低要求（默认 2 人）后开始 60 秒倒计时。</li>
+                <li><strong>游戏进行</strong>：玩家被传送至各自岛屿，开始战斗。</li>
+                <li><strong>游戏结束</strong>：一方全灭则游戏结束，获胜队伍产生。</li>
+            </ul>
+
+            <h3>胜利条件</h3>
+            <ul>
+                <li>消灭敌方队伍 <strong>所有存活队员</strong>。</li>
+                <li>如果两队同时全灭，则为 <strong>平局</strong>。</li>
+            </ul>
+
+            <h3>死亡与观战</h3>
+            <ul>
+                <li>玩家死亡后进入 <strong>旁观模式</strong>，可以自由观察战场。</li>
+                <li>击杀者获得 <strong>+10 金币</strong> 和 <strong>+1 击杀数</strong>（全局统计）。</li>
+                <li>死亡后无法复活，直到下一局游戏开始。</li>
+            </ul>
+
+            <h3>资源与经济</h3>
+            <ul>
+                <li><strong>矿石</strong>：在己方矿区挖掘矿石（煤矿、铁矿、金矿、钻石、绿宝石）。</li>
+                <li><strong>货币</strong>：商店使用 <span class="inline-code">铁锭</span>、<span class="inline-code">金锭</span>、<span class="inline-code">钻石</span> 等作为货币。</li>
+                <li><strong>金币</strong>：击杀敌人可获得金币，用于购买职业等。</li>
+            </ul>
+        </section>
+
+        <!-- ===== 队伍系统 ===== -->
+        <section class="section" id="teams">
+            <h2>⚔️ 队伍系统</h2>
+
+            <div class="grid-2">
+                <div class="feature-card" style="border-left: 4px solid var(--red);">
+                    <div class="title"><span class="emoji">🔴</span> 红队</div>
+                    <div class="desc">红色阵营，使用红色羊毛选择加入。</div>
+                </div>
+                <div class="feature-card" style="border-left: 4px solid var(--blue);">
+                    <div class="title"><span class="emoji">🔵</span> 蓝队</div>
+                    <div class="desc">蓝色阵营，使用蓝色羊毛选择加入。</div>
+                </div>
+            </div>
+
+            <h3>队伍选择</h3>
+            <ul>
+                <li>在等待大厅中，手持 <span class="inline-code">红色羊毛</span> 或 <span class="inline-code">蓝色羊毛</span> 右键点击即可加入对应队伍。</li>
+                <li>已选择的队伍羊毛会显示 <strong>附魔光泽</strong> 作为提示。</li>
+                <li>系统会自动平衡两队人数，避免人数差距过大。</li>
+            </ul>
+
+            <h3>队伍功能</h3>
+            <ul>
+                <li><strong>队伍聊天</strong>：聊天消息会自动显示队伍前缀（<span class="text-red">[红队]</span> 或 <span class="text-blue">[蓝队]</span>）。</li>
+                <li><strong>队伍商店</strong>：每个队伍有专属商店和增益商店（位于各自岛屿）。</li>
+                <li><strong>队伍增益</strong>：团队增益效果作用于全队成员。</li>
+                <li><strong>友军伤害</strong>：同队玩家之间无法造成伤害。</li>
+            </ul>
+        </section>
+
+        <!-- ===== 职业系统 ===== -->
+        <section class="section" id="classes">
+            <h2>🧙 职业系统</h2>
+            <p>在游戏开始前，你可以选择职业。不同职业拥有不同的 <strong>起始装备</strong>、<strong>生命值</strong> 和 <strong>专属技能</strong>。</p>
+
+            <div class="class-compare">
+
+                <!-- 神射手 -->
+                <div class="class-card" style="border-left: 4px solid var(--gold);">
+                    <div class="class-title">🏹 神射手</div>
+                    <div class="class-stats">
+                        <span>❤️ 30 生命</span>
+                        <span><span class="tag tag-green">免费</span></span>
+                    </div>
+                    <p style="color:var(--text-secondary);font-size:14px;margin-bottom:8px;">
+                        远程专精，擅长精准打击和箭矢回收。
+                    </p>
+                    <div class="skill-box">
+                        <div class="skill-name">
+                            <span class="skill-type">主动</span> 致命穿透
+                        </div>
+                        <div class="skill-desc">潜行 + 拉满弓，射出一支无视护甲的箭矢，击杀返还 50% 冷却（冷却 10 秒）。</div>
+                    </div>
+                    <div class="skill-box">
+                        <div class="skill-name">
+                            <span class="skill-type">被动</span> 箭矢回收
+                        </div>
+                        <div class="skill-desc">射中生物有 10% 概率获得一支随机特殊箭矢（爆破箭 / 丧尸箭）。</div>
+                    </div>
+                    <div style="margin-top:12px;font-size:13px;color:var(--text-muted);border-top:1px solid var(--border-color);padding-top:12px;">
+                        <strong>起始装备：</strong> 弓、木镐、铁剑、皮革套装、32 支箭、3 支爆破箭、8 个面包
+                    </div>
+                </div>
+
+                <!-- 影袭者 -->
+                <div class="class-card" style="border-left: 4px solid var(--purple);">
+                    <div class="class-title">🗡️ 影袭者</div>
+                    <div class="class-stats">
+                        <span>❤️ 26 生命</span>
+                        <span><span class="tag tag-gold">200 金币</span></span>
+                    </div>
+                    <p style="color:var(--text-secondary);font-size:14px;margin-bottom:8px;">
+                        近战刺客，高机动性，擅长背刺和暗影突袭。
+                    </p>
+                    <div class="skill-box">
+                        <div class="skill-name">
+                            <span class="skill-type">主动</span> 暗影突袭
+                        </div>
+                        <div class="skill-desc">双击 Shift 瞬移至前方 8 格，获得 5 秒隐身，路径上的生物被点燃并受到 4 点伤害（冷却 18 秒）。</div>
+                    </div>
+                    <div class="skill-box">
+                        <div class="skill-name">
+                            <span class="skill-type">被动</span> 背刺
+                        </div>
+                        <div class="skill-desc">从背后攻击造成额外 4 点真实伤害（冷却 3 秒）。</div>
+                    </div>
+                    <div style="margin-top:12px;font-size:13px;color:var(--text-muted);border-top:1px solid var(--border-color);padding-top:12px;">
+                        <strong>起始装备：</strong> 铁剑、弓、16 支箭、4 支爆破箭、皮革套装、8 个面包
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="note">
+                <span class="label">📌 购买职业</span>
+                影袭者需要花费 <strong>200 金币</strong> 购买。金币通过击杀敌人获得（每次 +10 金币）。
+                神射手为默认职业，所有玩家免费拥有。
+            </div>
+
+            <h3>职业选择</h3>
+            <ul>
+                <li>在等待大厅中，右键点击背包中的 <span class="inline-code">箱子</span> 打开职业选择界面。</li>
+                <li>左键点击职业图标：<strong>选择</strong> 或 <strong>购买</strong> 该职业。</li>
+                <li>右键点击职业图标：<strong>预览</strong> 该职业的起始装备。</li>
+                <li>已选择的职业会显示 <span class="text-green">✔</span> 标记。</li>
+            </ul>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ===== 商店系统 ===== -->
+        <section class="section" id="shop">
+            <h2>🏪 商店系统</h2>
+            <p>在各自岛屿上找到 <strong>村民</strong> 商店，使用资源兑换装备和道具。</p>
+
+            <div class="grid-2">
+                <div class="feature-card" style="border-left: 4px solid var(--red);">
+                    <div class="title"><span class="emoji">🔴</span> 红队商店</div>
+                    <div class="desc">位于红队岛屿，仅红队队员可使用。</div>
+                </div>
+                <div class="feature-card" style="border-left: 4px solid var(--blue);">
+                    <div class="title"><span class="emoji">🔵</span> 蓝队商店</div>
+                    <div class="desc">位于蓝队岛屿，仅蓝队队员可使用。</div>
+                </div>
+            </div>
+
+            <h3>商品分类</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>分类</th>
+                            <th>代表商品</th>
+                            <th>货币</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="tag tag-gold">🛠️ 工具</span></td>
+                            <td>木镐、石镐、铁镐、钻石镐（效率I）、斧、剪刀</td>
+                            <td>铁锭、钻石</td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag tag-gold">🛡️ 装备</span></td>
+                            <td>皮革/铁/锁链/钻石盔甲</td>
+                            <td>铁锭、钻石</td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag tag-gold">🍖 食物</span></td>
+                            <td>面包、熟牛肉、金苹果、蛋糕</td>
+                            <td>铁锭、金锭</td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag tag-gold">🏹 箭矢</span></td>
+                            <td>普通箭、爆破箭、丧尸箭、震爆箭、雷霆箭、烈焰箭</td>
+                            <td>铁锭</td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag tag-gold">💥 道具</span></td>
+                            <td>TNT、末影珍珠、水桶、梯子</td>
+                            <td>铁锭、金锭</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>特殊箭矢</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>名称</th>
+                            <th>效果</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><span class="tag tag-red">💥 爆破箭</span></td><td>命中后生成一枚延迟爆炸的 TNT。</td></tr>
+                        <tr><td><span class="tag tag-red">💢 震爆箭</span></td><td>命中后立即产生爆炸（不破坏地形）。</td></tr>
+                        <tr><td><span class="tag tag-gold">⚡ 雷霆箭</span></td><td>命中后召唤闪电，造成 6 点范围伤害并点燃目标。</td></tr>
+                        <tr><td><span class="tag tag-red">🔥 烈焰箭</span></td><td>命中后点燃周围 5×5 区域（仅地面方块）。</td></tr>
+                        <tr><td><span class="tag tag-green">🧟 丧尸箭</span></td><td>命中后召唤一只 30 血的丧尸协助战斗。</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===== 增益系统 ===== -->
+        <section class="section" id="buffs">
+            <h2>✨ 团队增益</h2>
+            <p>在增益商店（村民）中，使用 <span class="inline-code">绿宝石</span> 升级团队增益，为全队提供永久加成。</p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>增益名称</th>
+                            <th>效果</th>
+                            <th>每级价格</th>
+                            <th>最大等级</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="tag tag-green">❤️ 生命提升</span></td>
+                            <td>提升全队最大生命值（每级 +2 颗心）</td>
+                            <td>5 / 10 / 15 / 20 绿宝石</td>
+                            <td>4</td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag tag-blue">💨 速度提升</span></td>
+                            <td>提升全队移动速度（每级 +1 级速度效果）</td>
+                            <td>3 / 6 / 9 / 12 绿宝石</td>
+                            <td>4</td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag tag-red">⚔️ 力量提升</span></td>
+                            <td>提升全队攻击力（每级 +1 级力量效果）</td>
+                            <td>4 / 8 / 12 / 16 绿宝石</td>
+                            <td>4</td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag tag-gold">⛏️ 挖掘加速</span></td>
+                            <td>提升全队挖掘速度（每级 +1 级急迫效果）</td>
+                            <td>3 / 6 / 9 / 12 绿宝石</td>
+                            <td>4</td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag tag-gold">🍀 幸运提升</span></td>
+                            <td>有概率取消负面事件（30% / 40% / 60% / 80%）</td>
+                            <td>5 / 10 / 15 / 20 绿宝石</td>
+                            <td>4</td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag tag-gold">🔥 烧炼加速</span></td>
+                            <td>减少便携熔炉烧炼时间（1.0s → 0.8s → 0.5s）</td>
+                            <td>4 / 8 / 12 绿宝石</td>
+                            <td>3</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="note">
+                <span class="label">💡 策略建议</span>
+                优先升级 <strong>生命提升</strong> 和 <strong>幸运提升</strong>，能有效提高队伍生存能力和容错率。
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ===== 事件系统 ===== -->
+        <section class="section" id="events">
+            <h2>🌩️ 随机事件</h2>
+            <p>游戏进行中，每隔一定时间（默认 300 秒）会为两队各触发一个 <strong>随机事件</strong>。事件分为 <span class="text-red">负面</span> 和 <span class="text-green">正面</span> 两种。</p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>事件</th>
+                            <th>类型</th>
+                            <th>效果</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>🧟 僵尸入侵</td>
+                            <td><span class="tag tag-red">负面</span></td>
+                            <td>在岛屿上生成 5~7 只僵尸。</td>
+                        </tr>
+                        <tr>
+                            <td>💥 天降 TNT</td>
+                            <td><span class="tag tag-red">负面</span></td>
+                            <td>从高空落下 5~8 个 TNT（延迟 3~5 秒爆炸）。</td>
+                        </tr>
+                        <tr>
+                            <td>⛏️ 挖掘疲劳</td>
+                            <td><span class="tag tag-red">负面</span></td>
+                            <td>全体队员获得挖掘疲劳 III（15 秒）。</td>
+                        </tr>
+                        <tr>
+                            <td>💀 凋零效果</td>
+                            <td><span class="tag tag-red">负面</span></td>
+                            <td>全体队员获得凋零效果 I（5 秒）。</td>
+                        </tr>
+                        <tr>
+                            <td>❤️ 生命恢复</td>
+                            <td><span class="tag tag-green">正面</span></td>
+                            <td>全体队员获得生命恢复 II（10 秒）。</td>
+                        </tr>
+                        <tr>
+                            <td>💨 速度提升</td>
+                            <td><span class="tag tag-green">正面</span></td>
+                            <td>全体队员获得速度 II（15 秒）。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="note">
+                <span class="label">🍀 幸运增益</span>
+                如果队伍拥有 <strong>幸运提升</strong> 增益，负面事件有概率被 <strong>完全取消</strong>。
+                等级越高，取消概率越大（最高 80%）。
+            </div>
+        </section>
+
+        <!-- ===== 便携熔炉 ===== -->
+        <section class="section" id="furnace">
+            <h2>🔥 便携熔炉</h2>
+            <p>便携熔炉是一个可随身携带的 <strong>迷你熔炉</strong>，让你随时随地烧炼矿石。</p>
+
+            <h3>获取方式</h3>
+            <ul>
+                <li>游戏开始后，系统会自动为每位玩家发放一个 <span class="inline-code">便携熔炉</span>。</li>
+                <li>如果不慎丢失，可以使用 <span class="inline-code">/bw givefurnace</span> 重新获取（仅限游戏进行中）。</li>
+            </ul>
+
+            <h3>使用方法</h3>
+            <ul>
+                <li><strong>打开</strong>：手持便携熔炉右键点击即可打开 GUI（27 格界面）。</li>
+                <li><strong>放入矿石</strong>：将矿石（煤矿、铁矿、金矿、钻石矿、绿宝石矿）放入左侧 <strong>输入槽</strong>（共 3 格）。</li>
+                <li><strong>自动烧炼</strong>：放入矿石后，熔炉会自动开始烧炼，进度显示在中间（彩色玻璃表示进度）。</li>
+                <li><strong>取出产物</strong>：烧炼完成后，产物会出现在右侧 <strong>输出槽</strong>（共 3 格），点击即可取出。</li>
+                <li><strong>批量操作</strong>：支持 Shift + 点击快速放入/取出，支持拖拽操作（仅限输入槽）。</li>
+            </ul>
+
+            <div class="note">
+                <span class="label">⚡ 烧炼加速</span>
+                升级 <strong>烧炼加速</strong> 团队增益可大幅减少烧炼时间，最高可缩短至 0.5 秒！
+                基础烧炼时间为 5 秒，每级增益减少 1.0 秒、0.8 秒、0.5 秒（叠加计算）。
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ===== 命令列表 ===== -->
+        <section class="section" id="commands">
+            <h2>🛠️ 命令列表</h2>
+            <p>所有命令均以 <span class="inline-code">/bw</span> 开头。</p>
+
+            <h3>玩家命令</h3>
+            <div class="cmd-box">
+                <span class="cmd">/bw help [页码]</span>
+                <span class="desc">显示插件帮助信息（支持点击补全和翻页）。</span>
+            </div>
+            <div class="cmd-box">
+                <span class="cmd">/bw givefurnace</span>
+                <span class="desc">获得一个便携熔炉（仅限游戏进行中，背包无熔炉时可用）。</span>
+            </div>
+
+            <h3>管理命令</h3>
+            <div class="cmd-box">
+                <span class="cmd">/bw start</span>
+                <span class="desc">强制开始游戏。</span>
+                <span class="perm">bowwars.admin.start</span>
+            </div>
+            <div class="cmd-box">
+                <span class="cmd">/bw stop</span>
+                <span class="desc">强制结束游戏。</span>
+                <span class="perm">bowwars.admin.start</span>
+            </div>
+            <div class="cmd-box">
+                <span class="cmd">/bw setlobby</span>
+                <span class="desc">设置等待大厅位置（站在目标位置执行）。</span>
+                <span class="perm">bowwars.admin.setlocation</span>
+            </div>
+            <div class="cmd-box">
+                <span class="cmd">/bw setspawn &lt;red|blue|spectator&gt;</span>
+                <span class="desc">设置红队/蓝队/观战者出生点。</span>
+                <span class="perm">bowwars.admin.setlocation</span>
+            </div>
+            <div class="cmd-box">
+                <span class="cmd">/bw setshop &lt;red|blue&gt;</span>
+                <span class="desc">设置红队/蓝队商店位置。</span>
+                <span class="perm">bowwars.admin.setlocation</span>
+            </div>
+            <div class="cmd-box">
+                <span class="cmd">/bw setbuffshop &lt;red|blue&gt;</span>
+                <span class="desc">设置红队/蓝队增益商店位置。</span>
+                <span class="perm">bowwars.admin.setlocation</span>
+            </div>
+            <div class="cmd-box">
+                <span class="cmd">/bw orepos &lt;red|blue&gt; &lt;1|2&gt;</span>
+                <span class="desc">设置矿区区域（用两个点标记范围，支持红/蓝队独立设置）。</span>
+                <span class="perm">bowwars.admin.setoreregion</span>
+            </div>
+            <div class="cmd-box">
+                <span class="cmd">/bw reload</span>
+                <span class="desc">重载插件配置文件（包括位置和矿石概率）。</span>
+                <span class="perm">bowwars.admin.reload</span>
+            </div>
+            <div class="cmd-box">
+                <span class="cmd">/bw tp &lt;map|lobby|world&gt;</span>
+                <span class="desc">传送到游戏地图、大厅或主世界。</span>
+                <span class="perm">bowwars.admin.tp</span>
+            </div>
+            <div class="cmd-box">
+                <span class="cmd">/bw seteventinterval &lt;秒&gt;</span>
+                <span class="desc">设置随机事件触发间隔（≥10 秒）。</span>
+                <span class="perm">bowwars.admin.seteventinterval</span>
+            </div>
+            <div class="cmd-box">
+                <span class="cmd">/bw addcoins &lt;玩家&gt; &lt;数量&gt;</span>
+                <span class="desc">给指定玩家添加金币（用于测试或补偿）。</span>
+                <span class="perm">bowwars.admin.addcoins</span>
+            </div>
+        </section>
+
+        <!-- ===== 权限列表 ===== -->
+        <section class="section" id="permissions">
+            <h2>🔑 权限列表</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>权限节点</th>
+                            <th>描述</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>bowwars.admin.start</code></td><td>允许使用 <span class="inline-code">/bw start</span> 和 <span class="inline-code">/bw stop</span></td></tr>
+                        <tr><td><code>bowwars.admin.setlocation</code></td><td>允许设置大厅、出生点、商店等位置</td></tr>
+                        <tr><td><code>bowwars.admin.setoreregion</code></td><td>允许设置矿区区域</td></tr>
+                        <tr><td><code>bowwars.admin.reload</code></td><td>允许重载配置</td></tr>
+                        <tr><td><code>bowwars.admin.tp</code></td><td>允许使用传送命令</td></tr>
+                        <tr><td><code>bowwars.admin.seteventinterval</code></td><td>允许设置事件间隔</td></tr>
+                        <tr><td><code>bowwars.admin.addcoins</code></td><td>允许添加金币</td></tr>
+                        <tr><td><code>bowwars.player.givefurnace</code></td><td>允许使用 <span class="inline-code">/bw givefurnace</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ===== 常见问题 ===== -->
+        <section class="section" id="faq">
+            <h2>❓ 常见问题</h2>
+
+            <h3>游戏相关</h3>
+            <p><strong>Q：游戏开始后还能加入吗？</strong><br />
+            A：不能。游戏开始后（<span class="inline-code">PLAYING</span> 状态）无法加入，请等待下一局。</p>
+
+            <p><strong>Q：死亡后能复活吗？</strong><br />
+            A：不能。死亡后进入旁观模式，直到游戏结束。所以一定要小心！</p>
+
+            <p><strong>Q：如何获得更多金币？</strong><br />
+            A：击杀敌人可获得 +10 金币。另外也可以在商店购买资源后出售（部分物品可回收）。</p>
+
+            <p><strong>Q：队伍人数不平衡怎么办？</strong><br />
+            A：系统会自动限制队伍人数差距。如果人数差距过大，将无法加入人数较多的队伍。</p>
+
+            <h3>职业与技能</h3>
+            <p><strong>Q：影袭者怎么购买？</strong><br />
+            A：在职业选择界面左键点击影袭者图标，如果拥有 200 金币即可购买。金币通过击杀敌人获得。</p>
+
+            <p><strong>Q：神射手的「致命穿透」如何触发？</strong><br />
+            A：潜行（Shift）状态下将弓拉满（蓄力 ≥ 90%），射出的箭矢将无视护甲。冷却 10 秒，击杀敌人可返还 50% 冷却。</p>
+
+            <p><strong>Q：影袭者的「暗影突袭」如何触发？</strong><br />
+            A：在 280 毫秒内连续按下两次 Shift（双击潜行），即可向前瞬移 8 格并进入隐身状态。冷却 18 秒。</p>
+
+            <h3>技术相关</h3>
+            <p><strong>Q：便携熔炉怎么用？</strong><br />
+            A：手持熔炉右键打开 GUI，将矿石放入左侧输入槽，熔炉会自动烧炼。产物在右侧输出槽。</p>
+
+            <p><strong>Q：为什么我无法使用商店？</strong><br />
+            A：请检查你是否在 <strong>己方岛屿</strong> 的商店前。红队只能使用红队商店，蓝队只能使用蓝队商店。</p>
+
+            <p><strong>Q：增益商店需要什么货币？</strong><br />
+            A：增益商店使用 <span class="inline-code">绿宝石</span> 作为货币。在矿区挖掘绿宝石矿可获得。</p>
+
+            <p><strong>Q：如何查看当前增益等级？</strong><br />
+            A：打开增益商店 GUI，每个增益图标上会显示当前等级和升级价格。</p>
+
+            <h3>服务器管理</h3>
+            <p><strong>Q：如何设置地图？</strong><br />
+            A：将地图文件放入 <span class="inline-code">plugins/BowWars/map/</span> 文件夹，然后在 <span class="inline-code">config.yml</span> 中设置 <span class="inline-code">game-world</span> 为地图名称。</p>
+
+            <p><strong>Q：如何重置地图？</strong><br />
+            A：地图会在每局游戏结束后自动重置。你也可以使用 <span class="inline-code">/bw stop</span> 强制结束游戏触发重置。</p>
+
+            <p><strong>Q：支持 MySQL 吗？</strong><br />
+            A：支持。在 <span class="inline-code">config.yml</span> 中设置 <span class="inline-code">storage.type: mysql</span> 并填写数据库信息即可。</p>
+
+            <p><strong>Q：矿石生成概率怎么调整？</strong><br />
+            A：在 <span class="inline-code">config.yml</span> 中 <span class="inline-code">ore.probabilities</span> 下调整各矿石的权重值（总和不必为 1，系统自动归一化）。</p>
+        </section>
+
+        <!-- ========== 页脚 ========== -->
+        <footer class="footer">
+            <p>
+                🏹 <strong>弓箭战争 · BowWars</strong> &nbsp;|&nbsp;
+                文档版本 v1.0 &nbsp;|&nbsp;
+                基于 <a href="#" target="_blank">GitHub</a> 开源
+            </p>
+            <p style="margin-top: 4px; font-size: 12px; opacity: 0.6;">
+                所有内容仅供参考，实际以游戏内为准。
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- ========== JavaScript ========== -->
+    <script>
+        (function() {
+            'use strict';
+
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+            const toggle = document.getElementById('menuToggle');
+
+            function toggleMenu() {
+                const open = sidebar.classList.toggle('open');
+                overlay.classList.toggle('active', open);
+            }
+
+            toggle.addEventListener('click', toggleMenu);
+            overlay.addEventListener('click', toggleMenu);
+
+            document.querySelectorAll('.sidebar-nav a').forEach(function(link) {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 768) {
+                        sidebar.classList.remove('open');
+                        overlay.classList.remove('active');
+                    }
+                    document.querySelectorAll('.sidebar-nav a').forEach(function(a) {
+                        a.classList.remove('active');
+                    });
+                    link.classList.add('active');
+                });
+            });
+
+            function updateActiveNav() {
+                const sections = document.querySelectorAll('.section');
+                const navLinks = document.querySelectorAll('.sidebar-nav a');
+                let currentId = '';
+
+                sections.forEach(function(section) {
+                    const rect = section.getBoundingClientRect();
+                    if (rect.top <= 120) {
+                        currentId = section.id;
+                    }
+                });
+
+                navLinks.forEach(function(link) {
+                    link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+                });
+            }
+
+            let ticking = false;
+            window.addEventListener('scroll', function() {
+                if (!ticking) {
+                    window.requestAnimationFrame(function() {
+                        updateActiveNav();
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            });
+
+            updateActiveNav();
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && sidebar.classList.contains('open')) {
+                    toggleMenu();
+                }
+            });
+
+        })();
+    </script>
+
+</body>
+</html>
